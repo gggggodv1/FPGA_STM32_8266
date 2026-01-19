@@ -1,0 +1,470 @@
+Analysis & Synthesis report for 8266_1
+Mon Jan 19 10:23:42 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |fpga_top|pkt_state
+  9. State Machine - |fpga_top|esp_blind_fsm:u_fsm|state
+ 10. State Machine - |fpga_top|uart_rx:u_rx|state
+ 11. State Machine - |fpga_top|uart_tx:u_tx|state
+ 12. Registers Removed During Synthesis
+ 13. General Register Statistics
+ 14. Inverted Register Statistics
+ 15. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 16. Parameter Settings for User Entity Instance: uart_tx:u_tx
+ 17. Parameter Settings for User Entity Instance: uart_rx:u_rx
+ 18. Parameter Settings for User Entity Instance: esp_blind_fsm:u_fsm
+ 19. Elapsed Time Per Partition
+ 20. Analysis & Synthesis Messages
+ 21. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++---------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                          ;
++------------------------------------+--------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Jan 19 10:23:42 2026            ;
+; Quartus II 64-Bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Full Version ;
+; Revision Name                      ; 8266_1                                           ;
+; Top-level Entity Name              ; fpga_top                                         ;
+; Family                             ; Cyclone IV E                                     ;
+; Total logic elements               ; 466                                              ;
+;     Total combinational functions  ; 452                                              ;
+;     Dedicated logic registers      ; 194                                              ;
+; Total registers                    ; 194                                              ;
+; Total pins                         ; 8                                                ;
+; Total virtual pins                 ; 0                                                ;
+; Total memory bits                  ; 0                                                ;
+; Embedded Multiplier 9-bit elements ; 0                                                ;
+; Total PLLs                         ; 0                                                ;
++------------------------------------+--------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP4CE6E22C8        ;                    ;
+; Top-level entity name                                                      ; fpga_top           ; 8266_1             ;
+; Family name                                                                ; Cyclone IV E       ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 24          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-24        ;   0.0%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                             ;
++----------------------------------+-----------------+------------------------+--------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path               ; Library ;
++----------------------------------+-----------------+------------------------+--------------------------------------------+---------+
+; ../rtl/uart_tx.v                 ; yes             ; User Verilog HDL File  ; G:/FPGA/project/8266_2/rtl/uart_tx.v       ;         ;
+; ../rtl/uart_rx.v                 ; yes             ; User Verilog HDL File  ; G:/FPGA/project/8266_2/rtl/uart_rx.v       ;         ;
+; ../rtl/fpga_top.v                ; yes             ; User Verilog HDL File  ; G:/FPGA/project/8266_2/rtl/fpga_top.v      ;         ;
+; ../rtl/esp_blind_fsm.v           ; yes             ; User Verilog HDL File  ; G:/FPGA/project/8266_2/rtl/esp_blind_fsm.v ;         ;
++----------------------------------+-----------------+------------------------+--------------------------------------------+---------+
+
+
++-------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                 ;
++---------------------------------------------+---------------+
+; Resource                                    ; Usage         ;
++---------------------------------------------+---------------+
+; Estimated Total logic elements              ; 466           ;
+;                                             ;               ;
+; Total combinational functions               ; 452           ;
+; Logic element usage by number of LUT inputs ;               ;
+;     -- 4 input functions                    ; 243           ;
+;     -- 3 input functions                    ; 63            ;
+;     -- <=2 input functions                  ; 146           ;
+;                                             ;               ;
+; Logic elements by mode                      ;               ;
+;     -- normal mode                          ; 335           ;
+;     -- arithmetic mode                      ; 117           ;
+;                                             ;               ;
+; Total registers                             ; 194           ;
+;     -- Dedicated logic registers            ; 194           ;
+;     -- I/O registers                        ; 0             ;
+;                                             ;               ;
+; I/O pins                                    ; 8             ;
+; Embedded Multiplier 9-bit elements          ; 0             ;
+; Maximum fan-out node                        ; sys_clk~input ;
+; Maximum fan-out                             ; 194           ;
+; Total fan-out                               ; 2295          ;
+; Average fan-out                             ; 3.47          ;
++---------------------------------------------+---------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                   ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------+--------------+
+; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name           ; Library Name ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------+--------------+
+; |fpga_top                  ; 452 (90)          ; 194 (69)     ; 0           ; 0            ; 0       ; 0         ; 8    ; 0            ; |fpga_top                     ; work         ;
+;    |esp_blind_fsm:u_fsm|   ; 256 (256)         ; 59 (59)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|esp_blind_fsm:u_fsm ; work         ;
+;    |uart_rx:u_rx|          ; 61 (61)           ; 34 (34)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|uart_rx:u_rx        ; work         ;
+;    |uart_tx:u_tx|          ; 45 (45)           ; 32 (32)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|uart_tx:u_tx        ; work         ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |fpga_top|pkt_state                                                                                                                                                               ;
++---------------------+--------------------+---------------------+---------------------+---------------------+---------------------+---------------------+---------------------+--------------------+
+; Name                ; pkt_state.PKT_WAIT ; pkt_state.PKT_TAIL2 ; pkt_state.PKT_TAIL1 ; pkt_state.PKT_DATA2 ; pkt_state.PKT_DATA1 ; pkt_state.PKT_HEAD2 ; pkt_state.PKT_HEAD1 ; pkt_state.PKT_IDLE ;
++---------------------+--------------------+---------------------+---------------------+---------------------+---------------------+---------------------+---------------------+--------------------+
+; pkt_state.PKT_IDLE  ; 0                  ; 0                   ; 0                   ; 0                   ; 0                   ; 0                   ; 0                   ; 0                  ;
+; pkt_state.PKT_HEAD1 ; 0                  ; 0                   ; 0                   ; 0                   ; 0                   ; 0                   ; 1                   ; 1                  ;
+; pkt_state.PKT_HEAD2 ; 0                  ; 0                   ; 0                   ; 0                   ; 0                   ; 1                   ; 0                   ; 1                  ;
+; pkt_state.PKT_DATA1 ; 0                  ; 0                   ; 0                   ; 0                   ; 1                   ; 0                   ; 0                   ; 1                  ;
+; pkt_state.PKT_DATA2 ; 0                  ; 0                   ; 0                   ; 1                   ; 0                   ; 0                   ; 0                   ; 1                  ;
+; pkt_state.PKT_TAIL1 ; 0                  ; 0                   ; 1                   ; 0                   ; 0                   ; 0                   ; 0                   ; 1                  ;
+; pkt_state.PKT_TAIL2 ; 0                  ; 1                   ; 0                   ; 0                   ; 0                   ; 0                   ; 0                   ; 1                  ;
+; pkt_state.PKT_WAIT  ; 1                  ; 0                   ; 0                   ; 0                   ; 0                   ; 0                   ; 0                   ; 1                  ;
++---------------------+--------------------+---------------------+---------------------+---------------------+---------------------+---------------------+---------------------+--------------------+
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |fpga_top|esp_blind_fsm:u_fsm|state                                                                               ;
++-------------------+--------------+-------------------+-----------------+-------------------+------------------+-------------------+
+; Name              ; state.S_DONE ; state.S_CMD_DELAY ; state.S_WAIT_TX ; state.S_SEND_CHAR ; state.S_LOAD_CMD ; state.S_WAIT_BOOT ;
++-------------------+--------------+-------------------+-----------------+-------------------+------------------+-------------------+
+; state.S_WAIT_BOOT ; 0            ; 0                 ; 0               ; 0                 ; 0                ; 0                 ;
+; state.S_LOAD_CMD  ; 0            ; 0                 ; 0               ; 0                 ; 1                ; 1                 ;
+; state.S_SEND_CHAR ; 0            ; 0                 ; 0               ; 1                 ; 0                ; 1                 ;
+; state.S_WAIT_TX   ; 0            ; 0                 ; 1               ; 0                 ; 0                ; 1                 ;
+; state.S_CMD_DELAY ; 0            ; 1                 ; 0               ; 0                 ; 0                ; 1                 ;
+; state.S_DONE      ; 1            ; 0                 ; 0               ; 0                 ; 0                ; 1                 ;
++-------------------+--------------+-------------------+-----------------+-------------------+------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------+
+; State Machine - |fpga_top|uart_rx:u_rx|state                   ;
++------------+------------+------------+------------+------------+
+; Name       ; state.0011 ; state.0010 ; state.0001 ; state.0000 ;
++------------+------------+------------+------------+------------+
+; state.0000 ; 0          ; 0          ; 0          ; 0          ;
+; state.0001 ; 0          ; 0          ; 1          ; 1          ;
+; state.0010 ; 0          ; 1          ; 0          ; 1          ;
+; state.0011 ; 1          ; 0          ; 0          ; 1          ;
++------------+------------+------------+------------+------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------+
+; State Machine - |fpga_top|uart_tx:u_tx|state                   ;
++------------+------------+------------+------------+------------+
+; Name       ; state.0011 ; state.0010 ; state.0001 ; state.0000 ;
++------------+------------+------------+------------+------------+
+; state.0000 ; 0          ; 0          ; 0          ; 0          ;
+; state.0001 ; 0          ; 0          ; 1          ; 1          ;
+; state.0010 ; 0          ; 1          ; 0          ; 1          ;
+; state.0011 ; 1          ; 0          ; 0          ; 1          ;
++------------+------------+------------+------------+------------+
+
+
++---------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                              ;
++----------------------------------------+----------------------------------------+
+; Register name                          ; Reason for Removal                     ;
++----------------------------------------+----------------------------------------+
+; esp_blind_fsm:u_fsm|uart_data[7]       ; Stuck at GND due to stuck port data_in ;
+; pkt_state~12                           ; Lost fanout                            ;
+; pkt_state~13                           ; Lost fanout                            ;
+; pkt_state~14                           ; Lost fanout                            ;
+; pkt_state~15                           ; Lost fanout                            ;
+; esp_blind_fsm:u_fsm|state~10           ; Lost fanout                            ;
+; esp_blind_fsm:u_fsm|state~11           ; Lost fanout                            ;
+; esp_blind_fsm:u_fsm|state~12           ; Lost fanout                            ;
+; esp_blind_fsm:u_fsm|state~13           ; Lost fanout                            ;
+; uart_rx:u_rx|state~8                   ; Lost fanout                            ;
+; uart_rx:u_rx|state~9                   ; Lost fanout                            ;
+; uart_rx:u_rx|state~10                  ; Lost fanout                            ;
+; uart_rx:u_rx|state~11                  ; Lost fanout                            ;
+; uart_tx:u_tx|state~8                   ; Lost fanout                            ;
+; uart_tx:u_tx|state~9                   ; Lost fanout                            ;
+; uart_tx:u_tx|state~10                  ; Lost fanout                            ;
+; uart_tx:u_tx|state~11                  ; Lost fanout                            ;
+; Total Number of Removed Registers = 17 ;                                        ;
++----------------------------------------+----------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 194   ;
+; Number of registers using Synchronous Clear  ; 107   ;
+; Number of registers using Synchronous Load   ; 8     ;
+; Number of registers using Asynchronous Clear ; 179   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 151   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; uart_tx:u_tx|tx_pin                    ; 2       ;
+; led[0]~reg0                            ; 1       ;
+; led[1]~reg0                            ; 1       ;
+; led[2]~reg0                            ; 1       ;
+; led[3]~reg0                            ; 1       ;
+; Total number of inverted registers = 5 ;         ;
++----------------------------------------+---------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------+
+; 16:1               ; 3 bits    ; 30 LEs        ; 15 LEs               ; 15 LEs                 ; Yes        ; |fpga_top|esp_blind_fsm:u_fsm|uart_data[3] ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 32 LEs               ; 64 LEs                 ; Yes        ; |fpga_top|esp_blind_fsm:u_fsm|timer[5]     ;
+; 6:1                ; 4 bits    ; 16 LEs        ; 4 LEs                ; 12 LEs                 ; Yes        ; |fpga_top|uart_tx:u_tx|bit_cnt[0]          ;
+; 12:1               ; 2 bits    ; 16 LEs        ; 10 LEs               ; 6 LEs                  ; Yes        ; |fpga_top|esp_blind_fsm:u_fsm|uart_data[4] ;
+; 7:1                ; 4 bits    ; 16 LEs        ; 4 LEs                ; 12 LEs                 ; Yes        ; |fpga_top|uart_rx:u_rx|bit_cnt[0]          ;
+; 6:1                ; 14 bits   ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |fpga_top|uart_tx:u_tx|cnt[12]             ;
+; 7:1                ; 14 bits   ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |fpga_top|uart_rx:u_rx|cnt[4]              ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |fpga_top|app_data[7]                      ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; No         ; |fpga_top|esp_blind_fsm:u_fsm|target_delay ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |fpga_top|uart_tx:u_tx|Selector1           ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; No         ; |fpga_top|uart_rx:u_rx|Selector3           ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; No         ; |fpga_top|uart_rx:u_rx|Selector0           ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; No         ; |fpga_top|uart_tx:u_tx|Selector0           ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; No         ; |fpga_top|esp_blind_fsm:u_fsm|Selector34   ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |fpga_top|pkt_state                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------+
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: uart_tx:u_tx ;
++----------------+----------+-------------------------------+
+; Parameter Name ; Value    ; Type                          ;
++----------------+----------+-------------------------------+
+; CLK_FREQ       ; 50000000 ; Signed Integer                ;
+; BAUD_RATE      ; 115200   ; Signed Integer                ;
++----------------+----------+-------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: uart_rx:u_rx ;
++----------------+----------+-------------------------------+
+; Parameter Name ; Value    ; Type                          ;
++----------------+----------+-------------------------------+
+; CLK_FREQ       ; 50000000 ; Signed Integer                ;
+; BAUD_RATE      ; 115200   ; Signed Integer                ;
++----------------+----------+-------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: esp_blind_fsm:u_fsm ;
++----------------+----------+--------------------------------------+
+; Parameter Name ; Value    ; Type                                 ;
++----------------+----------+--------------------------------------+
+; CLK_FREQ       ; 50000000 ; Signed Integer                       ;
++----------------+----------+--------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+    Info: Processing started: Mon Jan 19 10:23:40 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off 8266_1 -c 8266_1
+Info (11104): Parallel Compilation has detected 24 hyper-threaded processors. However, the extra hyper-threaded processors will not be used by default. Parallel Compilation will use 16 of the 16 physical processors detected instead.
+Info (12021): Found 1 design units, including 1 entities, in source file /fpga/project/8266_2/rtl/uart_tx.v
+    Info (12023): Found entity 1: uart_tx
+Info (12021): Found 1 design units, including 1 entities, in source file /fpga/project/8266_2/rtl/uart_rx.v
+    Info (12023): Found entity 1: uart_rx
+Info (12021): Found 1 design units, including 1 entities, in source file /fpga/project/8266_2/rtl/fpga_top.v
+    Info (12023): Found entity 1: fpga_top
+Info (12021): Found 1 design units, including 1 entities, in source file /fpga/project/8266_2/rtl/esp_blind_fsm.v
+    Info (12023): Found entity 1: esp_blind_fsm
+Info (12127): Elaborating entity "fpga_top" for the top level hierarchy
+Warning (10230): Verilog HDL assignment warning at fpga_top.v(106): truncated value with size 32 to match size of target (16)
+Info (12128): Elaborating entity "uart_tx" for hierarchy "uart_tx:u_tx"
+Warning (10230): Verilog HDL assignment warning at uart_tx.v(45): truncated value with size 32 to match size of target (14)
+Warning (10230): Verilog HDL assignment warning at uart_tx.v(52): truncated value with size 32 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at uart_tx.v(53): truncated value with size 32 to match size of target (14)
+Warning (10230): Verilog HDL assignment warning at uart_tx.v(60): truncated value with size 32 to match size of target (14)
+Info (12128): Elaborating entity "uart_rx" for hierarchy "uart_rx:u_rx"
+Warning (10230): Verilog HDL assignment warning at uart_rx.v(49): truncated value with size 32 to match size of target (14)
+Warning (10230): Verilog HDL assignment warning at uart_rx.v(56): truncated value with size 32 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at uart_rx.v(57): truncated value with size 32 to match size of target (14)
+Warning (10230): Verilog HDL assignment warning at uart_rx.v(63): truncated value with size 32 to match size of target (14)
+Info (12128): Elaborating entity "esp_blind_fsm" for hierarchy "esp_blind_fsm:u_fsm"
+Warning (10270): Verilog HDL Case Statement warning at esp_blind_fsm.v(52): incomplete case statement has no default case item
+Warning (10270): Verilog HDL Case Statement warning at esp_blind_fsm.v(58): incomplete case statement has no default case item
+Warning (10270): Verilog HDL Case Statement warning at esp_blind_fsm.v(83): incomplete case statement has no default case item
+Warning (10270): Verilog HDL Case Statement warning at esp_blind_fsm.v(91): incomplete case statement has no default case item
+Warning (10270): Verilog HDL Case Statement warning at esp_blind_fsm.v(99): incomplete case statement has no default case item
+Warning (10270): Verilog HDL Case Statement warning at esp_blind_fsm.v(116): incomplete case statement has no default case item
+Warning (10270): Verilog HDL Case Statement warning at esp_blind_fsm.v(50): incomplete case statement has no default case item
+Warning (10230): Verilog HDL assignment warning at esp_blind_fsm.v(167): truncated value with size 32 to match size of target (8)
+Warning (10230): Verilog HDL assignment warning at esp_blind_fsm.v(188): truncated value with size 32 to match size of target (4)
+Info (13000): Registers with preset signals will power-up high
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 16 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file G:/FPGA/project/8266_2/pro/output_files/8266_1.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 476 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 3 input pins
+    Info (21059): Implemented 5 output pins
+    Info (21061): Implemented 468 logic cells
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 18 warnings
+    Info: Peak virtual memory: 4632 megabytes
+    Info: Processing ended: Mon Jan 19 10:23:42 2026
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in G:/FPGA/project/8266_2/pro/output_files/8266_1.map.smsg.
+
+

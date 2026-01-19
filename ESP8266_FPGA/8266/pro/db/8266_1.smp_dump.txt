@@ -1,0 +1,34 @@
+
+State Machine - |fpga_top|pkt_state
+Name pkt_state.PKT_WAIT pkt_state.PKT_TAIL2 pkt_state.PKT_TAIL1 pkt_state.PKT_DATA2 pkt_state.PKT_DATA1 pkt_state.PKT_HEAD2 pkt_state.PKT_HEAD1 pkt_state.PKT_IDLE 
+pkt_state.PKT_IDLE 0 0 0 0 0 0 0 0 
+pkt_state.PKT_HEAD1 0 0 0 0 0 0 1 1 
+pkt_state.PKT_HEAD2 0 0 0 0 0 1 0 1 
+pkt_state.PKT_DATA1 0 0 0 0 1 0 0 1 
+pkt_state.PKT_DATA2 0 0 0 1 0 0 0 1 
+pkt_state.PKT_TAIL1 0 0 1 0 0 0 0 1 
+pkt_state.PKT_TAIL2 0 1 0 0 0 0 0 1 
+pkt_state.PKT_WAIT 1 0 0 0 0 0 0 1 
+
+State Machine - |fpga_top|esp_blind_fsm:u_fsm|state
+Name state.S_DONE state.S_CMD_DELAY state.S_WAIT_TX state.S_SEND_CHAR state.S_LOAD_CMD state.S_WAIT_BOOT 
+state.S_WAIT_BOOT 0 0 0 0 0 0 
+state.S_LOAD_CMD 0 0 0 0 1 1 
+state.S_SEND_CHAR 0 0 0 1 0 1 
+state.S_WAIT_TX 0 0 1 0 0 1 
+state.S_CMD_DELAY 0 1 0 0 0 1 
+state.S_DONE 1 0 0 0 0 1 
+
+State Machine - |fpga_top|uart_rx:u_rx|state
+Name state.0011 state.0010 state.0001 state.0000 
+state.0000 0 0 0 0 
+state.0001 0 0 1 1 
+state.0010 0 1 0 1 
+state.0011 1 0 0 1 
+
+State Machine - |fpga_top|uart_tx:u_tx|state
+Name state.0011 state.0010 state.0001 state.0000 
+state.0000 0 0 0 0 
+state.0001 0 0 1 1 
+state.0010 0 1 0 1 
+state.0011 1 0 0 1 
